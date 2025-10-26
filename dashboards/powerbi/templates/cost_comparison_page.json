@@ -1,0 +1,356 @@
+{
+  "page": {
+    "name": "Cost Comparison Analysis",
+    "displayName": "Cost Comparison",
+    "width": 1280,
+    "height": 720,
+    "background": {
+      "color": "#ffffff",
+      "transparency": 0
+    }
+  },
+  "visuals": [
+    {
+      "type": "card",
+      "position": {
+        "x": 10,
+        "y": 10,
+        "width": 200,
+        "height": 100
+      },
+      "properties": {
+        "title": "Average Total Cost",
+        "measure": "[Average Total Cost]",
+        "format": {
+          "displayUnits": 0,
+          "precision": 0,
+          "prefix": "$"
+        },
+        "styling": {
+          "fontSize": 28,
+          "fontColor": "#1f77b4",
+          "backgroundColor": "#f8f9fa"
+        }
+      }
+    },
+    {
+      "type": "card", 
+      "position": {
+        "x": 220,
+        "y": 10,
+        "width": 200,
+        "height": 100
+      },
+      "properties": {
+        "title": "Out-of-State Premium",
+        "measure": "[Out-of-State Premium]",
+        "format": {
+          "displayUnits": 0,
+          "precision": 0,
+          "prefix": "$"
+        },
+        "styling": {
+          "fontSize": 28,
+          "fontColor": "#ff7f0e",
+          "backgroundColor": "#f8f9fa"
+        }
+      }
+    },
+    {
+      "type": "card",
+      "position": {
+        "x": 430,
+        "y": 10,
+        "width": 200,
+        "height": 100
+      },
+      "properties": {
+        "title": "Total Institutions",
+        "measure": "[Total Institutions]",
+        "format": {
+          "displayUnits": 0,
+          "precision": 0
+        },
+        "styling": {
+          "fontSize": 28,
+          "fontColor": "#2ca02c",
+          "backgroundColor": "#f8f9fa"
+        }
+      }
+    },
+    {
+      "type": "clusteredColumnChart",
+      "position": {
+        "x": 10,
+        "y": 120,
+        "width": 600,
+        "height": 350
+      },
+      "properties": {
+        "title": "Average Cost by Residency Status",
+        "xAxis": {
+          "field": "cost_scenarios[Residency_Status]",
+          "title": "Residency Status"
+        },
+        "yAxis": {
+          "measure": "[Average Total Cost]",
+          "title": "Average Cost ($)",
+          "format": {
+            "displayUnits": 1000,
+            "precision": 0,
+            "suffix": "K"
+          }
+        },
+        "legend": {
+          "show": false
+        },
+        "dataColors": ["#1f77b4", "#ff7f0e"],
+        "styling": {
+          "gridlines": {
+            "color": "#e9ecef",
+            "strokeWidth": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "matrix",
+      "position": {
+        "x": 620,
+        "y": 120,
+        "width": 650,
+        "height": 350
+      },
+      "properties": {
+        "title": "Cost Breakdown by Institution Type",
+        "rows": ["institution_directory[Institution_Type]"],
+        "columns": ["cost_scenarios[Residency_Status]"],
+        "values": ["[Average Total Cost]"],
+        "format": {
+          "values": {
+            "displayUnits": 0,
+            "precision": 0,
+            "prefix": "$"
+          }
+        },
+        "styling": {
+          "grid": {
+            "outlineColor": "#dee2e6",
+            "outlineWeight": 1,
+            "gridVertical": true,
+            "gridHorizontal": true
+          },
+          "header": {
+            "fontColor": "#495057",
+            "backgroundColor": "#f1f3f4"
+          }
+        }
+      }
+    },
+    {
+      "type": "stackedBarChart",
+      "position": {
+        "x": 10,
+        "y": 480,
+        "width": 600,
+        "height": 230
+      },
+      "properties": {
+        "title": "Living Situation Cost Comparison",
+        "xAxis": {
+          "measure": "[Average Total Cost]",
+          "title": "Average Cost ($)"
+        },
+        "yAxis": {
+          "field": "cost_scenarios[Living_Situation]",
+          "title": "Living Situation"
+        },
+        "legend": {
+          "field": "cost_scenarios[Residency_Status]",
+          "position": "Bottom"
+        },
+        "dataColors": ["#1f77b4", "#ff7f0e"],
+        "styling": {
+          "gridlines": {
+            "color": "#e9ecef"
+          }
+        }
+      }
+    },
+    {
+      "type": "scatterChart",
+      "position": {
+        "x": 620,
+        "y": 480,
+        "width": 400,
+        "height": 230
+      },
+      "properties": {
+        "title": "Cost vs Enrollment",
+        "xAxis": {
+          "field": "institution_directory[Enrollment]",
+          "title": "Enrollment"
+        },
+        "yAxis": {
+          "measure": "[Average Total Cost]",
+          "title": "Average Cost ($)"
+        },
+        "size": {
+          "measure": "[Total Institutions]"
+        },
+        "tooltips": [
+          "institution_directory[INSTNM]",
+          "institution_directory[STABBR]",
+          "[Average Total Cost]"
+        ],
+        "dataColors": ["#9467bd"],
+        "styling": {
+          "gridlines": {
+            "color": "#e9ecef"
+          }
+        }
+      }
+    },
+    {
+      "type": "slicer",
+      "position": {
+        "x": 1030,
+        "y": 480,
+        "width": 240,
+        "height": 80
+      },
+      "properties": {
+        "title": "Region Filter",
+        "field": "institution_directory[Region]",
+        "style": "dropdown",
+        "multiSelect": false,
+        "styling": {
+          "header": {
+            "fontColor": "#495057",
+            "fontSize": 12
+          }
+        }
+      }
+    },
+    {
+      "type": "slicer",
+      "position": {
+        "x": 1030,
+        "y": 570,
+        "width": 240,
+        "height": 80
+      },
+      "properties": {
+        "title": "Institution Type",
+        "field": "institution_directory[Institution_Type]",
+        "style": "dropdown",
+        "multiSelect": true,
+        "styling": {
+          "header": {
+            "fontColor": "#495057",
+            "fontSize": 12
+          }
+        }
+      }
+    },
+    {
+      "type": "slicer",
+      "position": {
+        "x": 1030,
+        "y": 660,
+        "width": 240,
+        "height": 50
+      },
+      "properties": {
+        "title": "Control Type",
+        "field": "institution_directory[Control]",
+        "style": "chicletSlicer",
+        "multiSelect": false,
+        "styling": {
+          "header": {
+            "fontColor": "#495057",
+            "fontSize": 12
+          }
+        }
+      }
+    }
+  ],
+  "interactions": {
+    "crossFilter": {
+      "enabled": true,
+      "bidirectional": true
+    },
+    "crossHighlight": {
+      "enabled": true
+    },
+    "drillThrough": {
+      "enabled": false
+    }
+  },
+  "formatting": {
+    "theme": "education_theme",
+    "fonts": {
+      "title": {
+        "family": "Segoe UI",
+        "size": 16,
+        "bold": true,
+        "color": "#212529"
+      },
+      "subtitle": {
+        "family": "Segoe UI", 
+        "size": 12,
+        "bold": false,
+        "color": "#495057"
+      },
+      "body": {
+        "family": "Segoe UI",
+        "size": 10,
+        "bold": false,
+        "color": "#6c757d"
+      }
+    },
+    "colors": {
+      "background": "#ffffff",
+      "gridlines": "#e9ecef",
+      "borders": "#dee2e6"
+    }
+  },
+  "responsiveLayout": {
+    "breakpoints": [
+      {
+        "width": 768,
+        "layout": "mobile"
+      }
+    ],
+    "mobileLayout": {
+      "visuals": [
+        {
+          "type": "card",
+          "position": {
+            "x": 10,
+            "y": 10,
+            "width": 350,
+            "height": 80
+          },
+          "properties": {
+            "title": "Average Total Cost",
+            "measure": "[Average Total Cost]"
+          }
+        },
+        {
+          "type": "clusteredColumnChart",
+          "position": {
+            "x": 10,
+            "y": 100,
+            "width": 350,
+            "height": 250
+          },
+          "properties": {
+            "title": "Cost by Residency",
+            "simplified": true
+          }
+        }
+      ]
+    }
+  }
+}

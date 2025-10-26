@@ -1,0 +1,467 @@
+{
+  "page": {
+    "name": "Trend Analysis Dashboard",
+    "displayName": "Trends",
+    "width": 1280,
+    "height": 720,
+    "background": {
+      "color": "#ffffff",
+      "transparency": 0
+    }
+  },
+  "visuals": [
+    {
+      "type": "card",
+      "position": {
+        "x": 10,
+        "y": 10,
+        "width": 200,
+        "height": 100
+      },
+      "properties": {
+        "title": "4-Year Growth Rate",
+        "measure": "[Four Year Growth Rate]",
+        "format": {
+          "displayUnits": 0,
+          "precision": 1,
+          "suffix": "%"
+        },
+        "styling": {
+          "fontSize": 28,
+          "fontColor": "#1f77b4",
+          "backgroundColor": "#f8f9fa"
+        }
+      }
+    },
+    {
+      "type": "card",
+      "position": {
+        "x": 220,
+        "y": 10,
+        "width": 200,
+        "height": 100
+      },
+      "properties": {
+        "title": "Current Year Tuition",
+        "measure": "[Current Year Tuition]",
+        "format": {
+          "displayUnits": 0,
+          "precision": 0,
+          "prefix": "$"
+        },
+        "styling": {
+          "fontSize": 28,
+          "fontColor": "#2ca02c",
+          "backgroundColor": "#f8f9fa"
+        }
+      }
+    },
+    {
+      "type": "card",
+      "position": {
+        "x": 430,
+        "y": 10,
+        "width": 200,
+        "height": 100
+      },
+      "properties": {
+        "title": "Annual Growth Rate",
+        "measure": "[Tuition Growth Rate]",
+        "format": {
+          "displayUnits": 0,
+          "precision": 1,
+          "suffix": "%"
+        },
+        "styling": {
+          "fontSize": 28,
+          "fontColor": "#ff7f0e",
+          "backgroundColor": "#f8f9fa"
+        }
+      }
+    },
+    {
+      "type": "card",
+      "position": {
+        "x": 640,
+        "y": 10,
+        "width": 200,
+        "height": 100
+      },
+      "properties": {
+        "title": "Trend Direction",
+        "measure": "[Trend Direction]",
+        "format": {
+          "displayUnits": 0
+        },
+        "styling": {
+          "fontSize": 20,
+          "fontColor": "#9467bd",
+          "backgroundColor": "#f8f9fa"
+        }
+      }
+    },
+    {
+      "type": "lineChart",
+      "position": {
+        "x": 10,
+        "y": 120,
+        "width": 620,
+        "height": 280
+      },
+      "properties": {
+        "title": "Multi-Year Tuition Trends by Institution Type",
+        "xAxis": {
+          "field": "tuition_trends[Academic_Year]",
+          "title": "Academic Year",
+          "type": "categorical"
+        },
+        "yAxis": {
+          "measure": "[Average Tuition]",
+          "title": "Average Tuition & Fees ($)",
+          "format": {
+            "displayUnits": 1000,
+            "precision": 0,
+            "suffix": "K"
+          }
+        },
+        "legend": {
+          "field": "institution_directory[Institution_Type]",
+          "position": "Bottom"
+        },
+        "dataColors": ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd"],
+        "styling": {
+          "gridlines": {
+            "color": "#e9ecef",
+            "strokeWidth": 1
+          },
+          "lineWidth": 3,
+          "markerSize": 8
+        }
+      }
+    },
+    {
+      "type": "waterfallChart",
+      "position": {
+        "x": 640,
+        "y": 120,
+        "width": 630,
+        "height": 280
+      },
+      "properties": {
+        "title": "Year-over-Year Cost Changes by Region",
+        "category": "institution_directory[Region]",
+        "yAxis": {
+          "measure": "[Tuition Growth Rate]",
+          "title": "Growth Rate (%)",
+          "format": {
+            "displayUnits": 0,
+            "precision": 1,
+            "suffix": "%"
+          }
+        },
+        "breakdown": {
+          "field": "tuition_trends[Academic_Year]"
+        },
+        "dataColors": {
+          "increase": "#2ca02c",
+          "decrease": "#d62728",
+          "total": "#1f77b4"
+        },
+        "styling": {
+          "gridlines": {
+            "color": "#e9ecef"
+          }
+        }
+      }
+    },
+    {
+      "type": "histogram",
+      "position": {
+        "x": 10,
+        "y": 410,
+        "width": 400,
+        "height": 250
+      },
+      "properties": {
+        "title": "Distribution of Growth Rates",
+        "xAxis": {
+          "measure": "[Tuition Growth Rate]",
+          "title": "Growth Rate (%)",
+          "bins": 20
+        },
+        "yAxis": {
+          "measure": "[Total Institutions]",
+          "title": "Number of Institutions"
+        },
+        "dataColors": ["#9467bd"],
+        "styling": {
+          "gridlines": {
+            "color": "#e9ecef"
+          },
+          "barSpacing": 2
+        }
+      }
+    },
+    {
+      "type": "areaChart",
+      "position": {
+        "x": 420,
+        "y": 410,
+        "width": 430,
+        "height": 250
+      },
+      "properties": {
+        "title": "Cumulative Cost Growth by Region",
+        "xAxis": {
+          "field": "tuition_trends[Academic_Year]",
+          "title": "Academic Year"
+        },
+        "yAxis": {
+          "measure": "[Average Tuition]",
+          "title": "Cumulative Average Tuition ($)",
+          "format": {
+            "displayUnits": 1000,
+            "precision": 0,
+            "suffix": "K"
+          }
+        },
+        "legend": {
+          "field": "institution_directory[Region]",
+          "position": "Right"
+        },
+        "dataColors": ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728"],
+        "styling": {
+          "gridlines": {
+            "color": "#e9ecef"
+          },
+          "transparency": 0.7
+        }
+      }
+    },
+    {
+      "type": "gaugeChart",
+      "position": {
+        "x": 860,
+        "y": 410,
+        "width": 200,
+        "height": 120
+      },
+      "properties": {
+        "title": "Growth vs. Target",
+        "value": "[Tuition Growth Rate]",
+        "target": 3.0,
+        "minimum": -5,
+        "maximum": 15,
+        "format": {
+          "displayUnits": 0,
+          "precision": 1,
+          "suffix": "%"
+        },
+        "colors": {
+          "bad": "#d62728",
+          "neutral": "#ff7f0e", 
+          "good": "#2ca02c"
+        },
+        "styling": {
+          "fontSize": 16
+        }
+      }
+    },
+    {
+      "type": "gaugeChart",
+      "position": {
+        "x": 1070,
+        "y": 410,
+        "width": 200,
+        "height": 120
+      },
+      "properties": {
+        "title": "Affordability Index",
+        "value": "[Affordability Score]",
+        "target": 100,
+        "minimum": 50,
+        "maximum": 150,
+        "format": {
+          "displayUnits": 0,
+          "precision": 0
+        },
+        "colors": {
+          "bad": "#d62728",
+          "neutral": "#ff7f0e",
+          "good": "#2ca02c"
+        },
+        "styling": {
+          "fontSize": 16
+        }
+      }
+    },
+    {
+      "type": "slicer",
+      "position": {
+        "x": 860,
+        "y": 10,
+        "width": 200,
+        "height": 100
+      },
+      "properties": {
+        "title": "Academic Year",
+        "field": "tuition_trends[Academic_Year]",
+        "style": "dropdown",
+        "multiSelect": true,
+        "defaultSelection": ["2020-21", "2021-22", "2022-23", "2023-24"],
+        "styling": {
+          "header": {
+            "fontColor": "#495057",
+            "fontSize": 12
+          }
+        }
+      }
+    },
+    {
+      "type": "slicer",
+      "position": {
+        "x": 1070,
+        "y": 10,
+        "width": 200,
+        "height": 100
+      },
+      "properties": {
+        "title": "Institution Control",
+        "field": "institution_directory[Control]",
+        "style": "chicletSlicer",
+        "multiSelect": true,
+        "styling": {
+          "header": {
+            "fontColor": "#495057",
+            "fontSize": 12
+          }
+        }
+      }
+    },
+    {
+      "type": "slicer",
+      "position": {
+        "x": 860,
+        "y": 540,
+        "width": 410,
+        "height": 120
+      },
+      "properties": {
+        "title": "Growth Rate Range",
+        "field": "[Tuition Growth Rate]",
+        "style": "slider",
+        "range": {
+          "min": -5,
+          "max": 15
+        },
+        "styling": {
+          "header": {
+            "fontColor": "#495057",
+            "fontSize": 12
+          }
+        }
+      }
+    }
+  ],
+  "interactions": {
+    "crossFilter": {
+      "enabled": true,
+      "bidirectional": true
+    },
+    "crossHighlight": {
+      "enabled": true
+    },
+    "drillDown": {
+      "enabled": true,
+      "hierarchy": [
+        "institution_directory[Region]",
+        "institution_directory[STABBR]",
+        "institution_directory[Institution_Type]"
+      ]
+    }
+  },
+  "formatting": {
+    "theme": "education_theme",
+    "fonts": {
+      "title": {
+        "family": "Segoe UI",
+        "size": 16,
+        "bold": true,
+        "color": "#212529"
+      },
+      "subtitle": {
+        "family": "Segoe UI",
+        "size": 12,
+        "bold": false,
+        "color": "#495057"
+      },
+      "body": {
+        "family": "Segoe UI",
+        "size": 10,
+        "bold": false,
+        "color": "#6c757d"
+      }
+    },
+    "colors": {
+      "background": "#ffffff",
+      "gridlines": "#e9ecef",
+      "borders": "#dee2e6"
+    }
+  },
+  "animations": {
+    "enabled": true,
+    "duration": 1000,
+    "easing": "cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+  },
+  "responsiveLayout": {
+    "breakpoints": [
+      {
+        "width": 768,
+        "layout": "mobile"
+      }
+    ],
+    "mobileLayout": {
+      "visuals": [
+        {
+          "type": "card",
+          "position": {
+            "x": 10,
+            "y": 10,
+            "width": 350,
+            "height": 60
+          },
+          "properties": {
+            "title": "Growth Rate",
+            "measure": "[Tuition Growth Rate]"
+          }
+        },
+        {
+          "type": "lineChart",
+          "position": {
+            "x": 10,
+            "y": 80,
+            "width": 350,
+            "height": 200
+          },
+          "properties": {
+            "title": "Tuition Trends",
+            "simplified": true
+          }
+        },
+        {
+          "type": "slicer",
+          "position": {
+            "x": 10,
+            "y": 290,
+            "width": 350,
+            "height": 60
+          },
+          "properties": {
+            "title": "Institution Type",
+            "simplified": true
+          }
+        }
+      ]
+    }
+  }
+}

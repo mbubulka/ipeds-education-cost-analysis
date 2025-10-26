@@ -1,0 +1,443 @@
+// =============================================================================
+// IPEDS HIGHER EDUCATION COST ANALYSIS - DAX MEASURES FOR POWER BI
+// =============================================================================
+// This file contains all calculated measures optimized for the IPEDS cost 
+// analysis dashboard. Copy and paste these measures into Power BI Desktop.
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// 📊 KEY PERFORMANCE INDICATORS (KPIs)
+// -----------------------------------------------------------------------------
+
+// Total number of unique institutions in the dataset
+Total Institutions = 
+DISTINCTCOUNT(cost_scenarios[UNITID])
+
+// Average total cost across all scenarios and institutions
+Average Total Cost = 
+AVERAGE(cost_scenarios[Total_Cost])
+
+// Median total cost for more robust central tendency
+Median Total Cost = 
+MEDIAN(cost_scenarios[Total_Cost])
+
+// Total number of cost scenarios in the analysis
+Total Cost Scenarios = 
+COUNTROWS(cost_scenarios)
+
+// Current academic year being analyzed
+Current Academic Year = 
+"2023-24"
+
+// Average tuition and fees (excluding room/board)
+Average Tuition = 
+AVERAGE(tuition_trends[Tuition_and_Fees])
+
+// Median tuition and fees
+Median Tuition = 
+MEDIAN(tuition_trends[Tuition_and_Fees])
+
+// Number of states represented in the dataset
+States Count = 
+DISTINCTCOUNT(institution_directory[STABBR])
+
+// -----------------------------------------------------------------------------
+// 💰 COST ANALYSIS MEASURES
+// -----------------------------------------------------------------------------
+
+// Calculate the out-of-state cost premium over in-state
+Out-of-State Premium = 
+VAR OutOfStateCost = 
+    CALCULATE(
+        AVERAGE(cost_scenarios[Total_Cost]),
+        cost_scenarios[Residency_Status] = "Out-of-State"
+    )
+VAR InStateCost = 
+    CALCULATE(
+        AVERAGE(cost_scenarios[Total_Cost]),
+        cost_scenarios[Residency_Status] = "In-State"
+    )
+RETURN
+    OutOfStateCost - InStateCost
+
+// Out-of-state premium as a percentage
+Out-of-State Premium % = 
+DIVIDE([Out-of-State Premium], 
+       CALCULATE(AVERAGE(cost_scenarios[Total_Cost]), 
+                cost_scenarios[Residency_Status] = "In-State"), 0) * 100
+
+// Average cost for on-campus living
+On Campus Cost = 
+CALCULATE(
+    AVERAGE(cost_scenarios[Total_Cost]),
+    cost_scenarios[Living_Situation] = "On-Campus"
+)
+
+// Average cost for off-campus living
+Off Campus Cost = 
+CALCULATE(
+    AVERAGE(cost_scenarios[Total_Cost]),
+    cost_scenarios[Living_Situation] = "Off-Campus"
+)
+
+// Living situation cost difference (on-campus vs off-campus)
+Living Cost Difference = 
+[On Campus Cost] - [Off Campus Cost]
+
+// Cost per credit hour (estimated based on 30 credit hours per year)
+Cost Per Credit Hour = 
+DIVIDE([Average Tuition], 30, 0)
+
+// Affordability index (lower is more affordable)
+Affordability Index = 
+DIVIDE([Average Total Cost], 50000, 0) * 100
+
+// -----------------------------------------------------------------------------
+// 📈 TREND ANALYSIS MEASURES  
+// -----------------------------------------------------------------------------
+
+// Current year tuition (most recent in dataset)
+Current Year Tuition = 
+CALCULATE(
+    AVERAGE(tuition_trends[Tuition_and_Fees]),
+    tuition_trends[Academic_Year] = "2023-24"
+)
+
+// Previous year tuition for comparison
+Previous Year Tuition = 
+CALCULATE(
+    AVERAGE(tuition_trends[Tuition_and_Fees]),
+    tuition_trends[Academic_Year] = "2022-23"
+)
+
+// Year-over-year tuition growth rate
+Tuition Growth Rate = 
+VAR CurrentYear = [Current Year Tuition]
+VAR PreviousYear = [Previous Year Tuition]
+RETURN
+    IF(PreviousYear > 0, 
+       DIVIDE(CurrentYear - PreviousYear, PreviousYear, 0) * 100, 
+       BLANK())
+
+// 4-year tuition growth rate (2020-21 to 2023-24)
+Four Year Growth Rate = 
+VAR CurrentTuition = 
+    CALCULATE(
+        AVERAGE(tuition_trends[Tuition_and_Fees]),
+        tuition_trends[Academic_Year] = "2023-24"
+    )
+VAR FourYearsAgo = 
+    CALCULATE(
+        AVERAGE(tuition_trends[Tuition_and_Fees]),
+        tuition_trends[Academic_Year] = "2020-21"
+    )
+RETURN
+    IF(FourYearsAgo > 0,
+       DIVIDE(CurrentTuition - FourYearsAgo, FourYearsAgo, 0) * 100,
+       BLANK())
+
+// Average annual tuition increase over available years
+Average Annual Increase = 
+VAR MaxYear = 
+    CALCULATE(
+        MAX(tuition_trends[Tuition_and_Fees]),
+        tuition_trends[Academic_Year] = "2023-24"
+    )
+VAR MinYear = 
+    CALCULATE(
+        MAX(tuition_trends[Tuition_and_Fees]),
+        tuition_trends[Academic_Year] = "2020-21"
+    )
+RETURN
+    DIVIDE(MaxYear - MinYear, 3, 0)
+
+// Trend direction indicator
+Trend Direction = 
+IF([Tuition Growth Rate] > 2, "⬆️ Increasing",
+   IF([Tuition Growth Rate] < -2, "⬇️ Decreasing", 
+      "➡️ Stable"))
+
+// -----------------------------------------------------------------------------
+// 🗺️ GEOGRAPHIC ANALYSIS MEASURES
+// -----------------------------------------------------------------------------
+
+// State average total cost
+State Average Cost = 
+CALCULATE(
+    AVERAGE(cost_scenarios[Total_Cost]),
+    ALLEXCEPT(cost_scenarios, institution_directory[STABBR])
+)
+
+// Regional average cost
+Regional Average Cost = 
+CALCULATE(
+    AVERAGE(cost_scenarios[Total_Cost]),
+    ALLEXCEPT(cost_scenarios, institution_directory[Region])
+)
+
+// State rank by cost (1 = most expensive)
+State Cost Rank = 
+RANKX(
+    ALL(institution_directory[STABBR]),
+    [State Average Cost],
+    ,
+    DESC
+)
+
+// Regional cost comparison to national average
+Regional Cost vs National = 
+[Regional Average Cost] - [Average Total Cost]
+
+// Number of institutions per state
+Institutions Per State = 
+CALCULATE(
+    DISTINCTCOUNT(cost_scenarios[UNITID]),
+    ALLEXCEPT(cost_scenarios, institution_directory[STABBR])
+)
+
+// State cost quartile classification
+State Cost Quartile = 
+VAR StateAvg = [State Average Cost]
+VAR Q1 = PERCENTILE.INC(ALL(institution_directory[STABBR]), [State Average Cost], 0.25)
+VAR Q2 = PERCENTILE.INC(ALL(institution_directory[STABBR]), [State Average Cost], 0.5)
+VAR Q3 = PERCENTILE.INC(ALL(institution_directory[STABBR]), [State Average Cost], 0.75)
+RETURN
+SWITCH(
+    TRUE(),
+    StateAvg <= Q1, "1st Quartile (Lowest Cost)",
+    StateAvg <= Q2, "2nd Quartile (Below Average)",
+    StateAvg <= Q3, "3rd Quartile (Above Average)",
+    "4th Quartile (Highest Cost)"
+)
+
+// -----------------------------------------------------------------------------
+// 🏫 INSTITUTIONAL ANALYSIS MEASURES
+// -----------------------------------------------------------------------------
+
+// Institution type average cost
+Institution Type Average = 
+CALCULATE(
+    AVERAGE(cost_scenarios[Total_Cost]),
+    ALLEXCEPT(cost_scenarios, institution_directory[Institution_Type])
+)
+
+// Institution size classification based on enrollment
+Institution Size Category = 
+VAR Enrollment = SELECTEDVALUE(institution_directory[Enrollment])
+RETURN
+SWITCH(
+    TRUE(),
+    Enrollment < 1000, "Very Small (<1,000)",
+    Enrollment < 5000, "Small (1,000-4,999)",
+    Enrollment < 15000, "Medium (5,000-14,999)",
+    Enrollment < 30000, "Large (15,000-29,999)",
+    "Very Large (30,000+)"
+)
+
+// Cost relative to institution type average
+Cost vs Type Average = 
+[Average Total Cost] - [Institution Type Average]
+
+// Percentile rank within institution type
+Institution Type Percentile = 
+PERCENTRANK.INC(
+    FILTER(
+        ALL(cost_scenarios),
+        RELATED(institution_directory[Institution_Type]) = 
+        SELECTEDVALUE(institution_directory[Institution_Type])
+    ),
+    cost_scenarios[Total_Cost],
+    [Average Total Cost]
+) * 100
+
+// Public vs Private cost comparison
+Public vs Private Premium = 
+VAR PrivateCost = 
+    CALCULATE(
+        AVERAGE(cost_scenarios[Total_Cost]),
+        institution_directory[Control] = "Private"
+    )
+VAR PublicCost = 
+    CALCULATE(
+        AVERAGE(cost_scenarios[Total_Cost]),
+        institution_directory[Control] = "Public"
+    )
+RETURN
+    PrivateCost - PublicCost
+
+// -----------------------------------------------------------------------------
+// 🎯 COMPARATIVE ANALYSIS MEASURES
+// -----------------------------------------------------------------------------
+
+// Cost compared to national average
+Cost vs National Average = 
+[Average Total Cost] - 
+CALCULATE([Average Total Cost], ALL(cost_scenarios))
+
+// Cost as percentage of national average
+Cost % of National = 
+DIVIDE(
+    [Average Total Cost],
+    CALCULATE([Average Total Cost], ALL(cost_scenarios)),
+    0
+) * 100
+
+// Relative affordability score (100 = national average)
+Affordability Score = 
+100 - ([Cost % of National] - 100)
+
+// Market position within state
+State Market Position = 
+RANKX(
+    FILTER(
+        ALL(cost_scenarios),
+        RELATED(institution_directory[STABBR]) = 
+        SELECTEDVALUE(institution_directory[STABBR])
+    ),
+    [Average Total Cost]
+)
+
+// Competitive cost advantage
+Cost Advantage = 
+IF([Cost vs National Average] < 0, 
+   "Below Average (Advantage)", 
+   "Above Average")
+
+// -----------------------------------------------------------------------------
+// 📊 STATISTICAL MEASURES
+// -----------------------------------------------------------------------------
+
+// Standard deviation of costs
+Cost Standard Deviation = 
+STDEV.P(cost_scenarios[Total_Cost])
+
+// Coefficient of variation (relative variability)
+Cost Coefficient of Variation = 
+DIVIDE([Cost Standard Deviation], [Average Total Cost], 0) * 100
+
+// 25th percentile cost
+Cost 25th Percentile = 
+PERCENTILE.INC(cost_scenarios[Total_Cost], 0.25)
+
+// 75th percentile cost
+Cost 75th Percentile = 
+PERCENTILE.INC(cost_scenarios[Total_Cost], 0.75)
+
+// Interquartile range
+Cost IQR = 
+[Cost 75th Percentile] - [Cost 25th Percentile]
+
+// Z-score for current selection
+Cost Z-Score = 
+DIVIDE(
+    [Average Total Cost] - 
+    CALCULATE([Average Total Cost], ALL(cost_scenarios)),
+    CALCULATE([Cost Standard Deviation], ALL(cost_scenarios)),
+    0
+)
+
+// -----------------------------------------------------------------------------
+// 🔍 FILTER CONTEXT MEASURES
+// -----------------------------------------------------------------------------
+
+// Selected institution name for dynamic titles
+Selected Institution = 
+IF(HASONEVALUE(institution_directory[INSTNM]),
+   SELECTEDVALUE(institution_directory[INSTNM]),
+   "Multiple Institutions")
+
+// Selected state for dynamic titles
+Selected State = 
+IF(HASONEVALUE(institution_directory[STABBR]),
+   SELECTEDVALUE(institution_directory[STABBR]),
+   "Multiple States")
+
+// Selected region for dynamic titles
+Selected Region = 
+IF(HASONEVALUE(institution_directory[Region]),
+   SELECTEDVALUE(institution_directory[Region]),
+   "All Regions")
+
+// Filter context summary for tooltips
+Filter Context = 
+"Filters Applied: " &
+IF(ISFILTERED(institution_directory[Region]), 
+   "Region: " & [Selected Region] & " | ", "") &
+IF(ISFILTERED(institution_directory[STABBR]), 
+   "State: " & [Selected State] & " | ", "") &
+IF(ISFILTERED(institution_directory[Institution_Type]), 
+   "Type: " & SELECTEDVALUE(institution_directory[Institution_Type]), "")
+
+// -----------------------------------------------------------------------------
+// 📱 MOBILE-OPTIMIZED MEASURES
+// -----------------------------------------------------------------------------
+
+// Simplified cost display for mobile
+Cost Display Mobile = 
+"$" & FORMAT([Average Total Cost] / 1000, "0.0") & "K"
+
+// Short trend indicator for mobile cards
+Trend Mobile = 
+IF([Tuition Growth Rate] > 0, 
+   "↗ +" & FORMAT([Tuition Growth Rate], "0.0") & "%",
+   "↘ " & FORMAT([Tuition Growth Rate], "0.0") & "%")
+
+// Compact institution count for mobile
+Institution Count Mobile = 
+FORMAT([Total Institutions], "#,##0") & " Schools"
+
+// -----------------------------------------------------------------------------
+// 🎨 CONDITIONAL FORMATTING MEASURES
+// -----------------------------------------------------------------------------
+
+// Cost level color coding
+Cost Level Color = 
+VAR NationalAvg = CALCULATE([Average Total Cost], ALL(cost_scenarios))
+VAR CurrentCost = [Average Total Cost]
+RETURN
+SWITCH(
+    TRUE(),
+    CurrentCost < NationalAvg * 0.8, "#2ca02c",  // Green - Low Cost
+    CurrentCost > NationalAvg * 1.2, "#d62728",  // Red - High Cost
+    "#1f77b4"  // Blue - Average Cost
+)
+
+// Growth rate color coding
+Growth Rate Color = 
+SWITCH(
+    TRUE(),
+    [Tuition Growth Rate] > 5, "#d62728",   // Red - High Growth
+    [Tuition Growth Rate] < 0, "#2ca02c",   // Green - Negative Growth
+    "#ff7f0e"   // Orange - Moderate Growth
+)
+
+// Affordability color coding
+Affordability Color = 
+VAR AffordabilityScore = [Affordability Score]
+RETURN
+SWITCH(
+    TRUE(),
+    AffordabilityScore > 120, "#2ca02c",  // Green - More Affordable
+    AffordabilityScore < 80, "#d62728",   // Red - Less Affordable
+    "#1f77b4"   // Blue - Average Affordability
+)
+
+// =============================================================================
+// END OF DAX MEASURES
+// =============================================================================
+// 
+// USAGE INSTRUCTIONS:
+// 1. Copy desired measures from this file
+// 2. In Power BI Desktop, go to Model view
+// 3. Right-click on the table where you want to add the measure
+// 4. Select "New measure" and paste the DAX formula
+// 5. Rename the measure if needed
+// 6. Repeat for additional measures
+//
+// PERFORMANCE NOTES:
+// - These measures are optimized for the IPEDS dataset structure
+// - Use appropriate aggregation tables for large datasets
+// - Consider creating calculation groups for complex scenarios
+// - Test performance with your specific data volume
+//
+// =============================================================================

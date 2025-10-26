@@ -1,0 +1,30 @@
+{
+  "name": "Higher Education Analysis",
+  "dataColors": [
+    "#1f77b4",
+    "#ff7f0e", 
+    "#2ca02c",
+    "#d62728",
+    "#9467bd",
+    "#8c564b",
+    "#e377c2",
+    "#7f7f7f",
+    "#bcbd22",
+    "#17becf",
+    "#aec7e8",
+    "#ffbb78"
+  ],
+  "background": "#ffffff",
+  "backgroundLight": "#f8f9fa",
+  "backgroundNeutral": "#f1f3f4",
+  "foreground": "#212529",
+  "foregroundLight": "#495057",
+  "tableAccent": "#1f77b4",
+  "good": "#2ca02c",
+  "neutral": "#ff7f0e",
+  "bad": "#d62728",
+  "maximum": "#9467bd",
+  "center": "#7f7f7f",
+  "minimum": "#17becf",
+  "null": "#bcbd22"
+}
