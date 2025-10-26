@@ -1,13 +1,27 @@
-# IPEDS Higher Education Cost Analysis - Multi-Platform Dashboard Project
+# IPEDS Higher Education Cost Analysis
+## Interactive Dashboard Portfolio Project
 
-## Project Overview
+### 🎯 Project Overview
+Comprehensive analysis of U.S. higher education costs using IPEDS (Integrated Postsecondary Education Data System) data, featuring dual-platform dashboard implementations in Tableau and Power BI for different analytical purposes.
 
-This project provides comprehensive analysis of higher education costs using IPEDS data, covering 3,400+ institutions across multiple cost scenarios and academic years (2020-2024). 
+## 📊 Live Dashboards
 
-## 🎯 **Dual Platform Strategy**
+### Tableau Public - Interactive Higher Education Cost Explorer ✅ COMPLETE
+- **Interactive U.S. map** with state-level cost aggregations and hover details
+- **Dynamic filtering system**: Institution type, geographic region, and cost range sliders
+- **Enhanced tooltips** showing institutional details, costs, and regional context  
+- **Trend analysis**: 4-year tuition cost changes (2020-2024) integrated into map view
+- **Institution-level details**: Bar charts showing annual tuition & fees by school
+- **Professional formatting**: Currency displays, realistic cost ranges, clean design
+- **Real-time interactivity**: All filters update visualizations simultaneously
+- **📊 Live Dashboard**: [View on Tableau Public](https://public.tableau.com/shared/5H2Q36NJ2?:display_count=n&:origin=viz_share_link)
+- **🔗 Direct Link**: https://public.tableau.com/shared/5H2Q36NJ2?:display_count=n&:origin=viz_share_link
+- **📱 Embed Ready**: Full embed code available for portfolio websites
 
-### **Platform 1: Tableau - Exploratory Analysis** 📊
-- **Purpose**: Research-focused cost trend exploration and institutional comparisons
+### Power BI - VA GI Bill Decision Aid � IN DEVELOPMENT
+- **Benefit calculation tool** for veterans comparing education options
+- **Cost vs. benefit analysis** using GI Bill entitlements
+- **Decision support interface** for program selection
 - **Strengths**: Superior geographic mapping, time series analysis, and data exploration
 - **Target Audience**: Researchers, analysts, policy makers
 - **Use Case**: "What are the national trends in higher education costs?"
@@ -28,46 +42,89 @@ This project provides comprehensive analysis of higher education costs using IPE
 
 ```
 IPEDS_Analysis/
-├── data/
-│   ├── raw/                 # Original IPEDS datasets (downloaded)
-│   └── processed/           # Intermediate cleaned datasets (stage 1)
-├── scripts/
-│   ├── download_data.py     # Automated IPEDS data download
-│   ├── validate_data.py     # Data quality validation
-│   ├── prepare_data_proper_pipeline.py  # Two-stage pipeline (CURRENT)
-│   └── utils/               # Helper functions and utilities
-├── docs/
-│   ├── PIPELINE_ARCHITECTURE.md    # Two-stage pipeline documentation
-│   ├── data_dictionaries/          # Variable definitions and metadata
-│   └── preparation_logs/           # Processing documentation
-├── outputs/
-│   └── analysis_ready/            # Final Excel files for both platforms
-│       ├── institution_directory.xlsx    # 6,163 institutions
-│       ├── integrated_cost_data.xlsx     # 3,419 cost records  
-│       ├── cost_scenarios.xlsx           # 22,645 scenarios
-│       └── tuition_trends.xlsx           # 13,593 trend points
-└── dashboards/
-    ├── powerbi/                   # Power BI assets (foundation only)
-    │   ├── BUILD_DASHBOARD_NOW.md # Complete Power BI implementation guide
-    │   ├── themes/                # Custom Power BI themes
-    │   └── DAX_MEASURES.txt       # 60+ DAX measures library
-    └── tableau/                   # Future Tableau implementation
-        └── [TO BE CREATED]        # Tableau workbooks and guides
+## 🗂️ Data Architecture
+
+### Datasets Processed
+- **6,163 institutions** across all U.S. states and territories
+- **22,645 cost scenarios** with multiple calculation methods  
+- **13,595 trend records** spanning 2020-2024
+- **3,419 institutions** with complete cost data
+
+### Key Metrics
+- **Cost Range**: $1,600 - $78,678 annual total cost
+- **Geographic Coverage**: 50 states + U.S. territories
+- **Institution Types**: Public 4-year, Private 4-year, 2-year colleges
+- **Time Series**: 4 years of tuition trend data
+
+## 🛠️ Technical Implementation
+
+### Data Pipeline
+```
+Raw IPEDS Data → Python ETL → Analysis-Ready Files → Dashboard Tools
 ```
 
-## Dataset Components
+### File Structure
+```
+IPEDS_Analysis/
+├── outputs/analysis_ready/     # Clean datasets for dashboard use
+│   ├── integrated_cost_data.xlsx
+│   ├── tuition_trends.xlsx  
+│   ├── cost_scenarios.xlsx
+│   └── institution_directory.xlsx
+├── dashboards/tableau/         # Tableau implementation
+├── dashboards/powerbi/         # Power BI implementation
+└── README.md                   # Project documentation
+```
 
-### Primary Datasets
-- **DRVIC2023**: Comprehensive cost of attendance data (3×3 cost framework)
-- **HD2023**: Institutional directory and characteristics
-- **SFAV2223**: Military servicemembers and veteran benefits data
+## 🌐 Published Dashboard
 
-### Key Variables
+### Live Tableau Public Dashboard
+**Direct Access**: https://public.tableau.com/shared/5H2Q36NJ2?:display_count=n&:origin=viz_share_link
 
-#### Historical Tuition Trends (2020-2024)
-- `TUFEYR0`: 2020-21 tuition and fees
-- `TUFEYR1`: 2021-22 tuition and fees  
-- `TUFEYR2`: 2022-23 tuition and fees
+**Key Features Available Online:**
+- Full interactivity with all filters and hover tooltips
+- Responsive design that works on desktop and mobile devices  
+- Shareable link for portfolio presentations and interviews
+- Embeddable widget for personal websites and portfolios
+
+### Website Integration
+The dashboard includes responsive embed code for seamless integration into portfolio websites, with automatic sizing based on device screen width.
+
+---
+
+## 📈 Key Insights & Features
+
+### Interactive Dashboard Capabilities
+- **Geographic Visualization**: State-level cost aggregations with interactive U.S. map and hover details
+- **Multi-layered Filtering**: Institution type, geographic region, and realistic cost range controls
+- **Enhanced Tooltips**: Formatted currency display with institutional context and regional information
+- **Trend Integration**: Historical cost changes (2020-2024) accessible through interactive elements
+- **Institution Discovery**: Detailed view of individual schools with annual tuition & fees
+- **Cross-visualization Updates**: All charts and maps respond to filter changes simultaneously
+- **Professional Design**: Clean formatting, realistic data ranges, and intuitive navigation
+
+### Data Quality & Coverage
+- **Comprehensive Dataset**: 55% of all U.S. higher education institutions
+- **Clean Data Pipeline**: Automated validation and error handling
+- **Realistic Cost Ranges**: Filtered outliers for meaningful analysis
+- **Historical Context**: 4-year trend data for temporal analysis
+
+## 🎯 Portfolio Value
+
+### Skills Demonstrated
+- **Data Engineering**: Multi-stage ETL pipeline processing 22K+ cost scenarios and 13K+ trend records
+- **Dashboard Development**: Professional interactive visualizations with advanced filtering and cross-chart updates
+- **Geographic Analysis**: State-level data aggregation with interactive mapping and regional insights
+- **Time Series Integration**: Historical trend analysis spanning 4 years of institutional cost data
+- **User Experience Design**: Intuitive filtering, enhanced tooltips, and seamless navigation
+- **Data Quality Management**: Outlier handling, realistic range validation, and professional formatting
+- **Technical Documentation**: Comprehensive project documentation and portfolio presentation
+
+### Business Applications
+- **Higher Education Planning**: Cost comparison tools for students and families
+- **Policy Analysis**: Geographic and institutional cost pattern identification
+- **Veteran Services**: GI Bill benefit optimization (Power BI component)
+- **Stakeholder Analysis**: Interactive tools for data-driven decision making
 - `TUFEYR3`: 2023-24 tuition and fees
 
 #### Cost of Attendance Matrix (2023-24)
