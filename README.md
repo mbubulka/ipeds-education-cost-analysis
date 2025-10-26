@@ -1,29 +1,58 @@
-# IPEDS Higher Education Cost Analysis - Power BI Dashboard Project
+# IPEDS Higher Education Cost Analysis - Multi-Platform Dashboard Project
 
 ## Project Overview
 
-This project provides a comprehensive Power BI dashboard for analyzing higher education costs using IPEDS data, covering 3,400+ institutions across multiple cost scenarios and academic years (2020-2024). Features interactive visualizations, cost comparisons, and trend analysis optimized for Power BI Desktop and Service.
+This project provides comprehensive analysis of higher education costs using IPEDS data, covering 3,400+ institutions across multiple cost scenarios and academic years (2020-2024). 
+
+## 🎯 **Dual Platform Strategy**
+
+### **Platform 1: Tableau - Exploratory Analysis** 📊
+- **Purpose**: Research-focused cost trend exploration and institutional comparisons
+- **Strengths**: Superior geographic mapping, time series analysis, and data exploration
+- **Target Audience**: Researchers, analysts, policy makers
+- **Use Case**: "What are the national trends in higher education costs?"
+
+### **Platform 2: Power BI - Decision Support** 🎖️ 
+- **Purpose**: Veterans Affairs GI Bill Decision Aid (separate future project)
+- **Strengths**: Guided workflows, benefit calculations, decision support tools
+- **Target Audience**: Veterans and military personnel choosing education benefits
+- **Use Case**: "Which school and GI Bill option is best for my situation?"
+
+## 📁 **Current Project Status**
+- ✅ **Data Pipeline**: Complete two-stage processing (Raw → Processed → Analysis Ready)
+- ✅ **Power BI Foundation**: Complete with DAX measures and dashboard framework
+- 🔄 **Next Phase**: Tableau implementation for IPEDS cost analysis
+- 📋 **Future**: Separate VA GI Bill Decision Aid in Power BI
 
 ## Project Structure
 
 ```
 IPEDS_Analysis/
 ├── data/
-│   ├── raw/                 # Original downloaded datasets
-│   └── processed/           # Cleaned and prepared datasets
+│   ├── raw/                 # Original IPEDS datasets (downloaded)
+│   └── processed/           # Intermediate cleaned datasets (stage 1)
 ├── scripts/
-│   ├── download_data.py     # Data download automation
-│   ├── validate_data.py     # Data quality assessment
-│   ├── prepare_data.py      # Data cleaning and preparation
-│   └── utils/               # Helper functions
-├── documentation/
-│   ├── data_dictionaries/   # Variable definitions and metadata
-│   ├── preparation_logs/    # Data preparation documentation
-│   └── quality_reports/     # Data quality assessment reports
+│   ├── download_data.py     # Automated IPEDS data download
+│   ├── validate_data.py     # Data quality validation
+│   ├── prepare_data_proper_pipeline.py  # Two-stage pipeline (CURRENT)
+│   └── utils/               # Helper functions and utilities
+├── docs/
+│   ├── PIPELINE_ARCHITECTURE.md    # Two-stage pipeline documentation
+│   ├── data_dictionaries/          # Variable definitions and metadata
+│   └── preparation_logs/           # Processing documentation
 ├── outputs/
-│   ├── analysis_ready/      # Final datasets for dashboard
-│   └── reports/            # Analysis and validation reports
-└── dashboards/             # Dashboard development files
+│   └── analysis_ready/            # Final Excel files for both platforms
+│       ├── institution_directory.xlsx    # 6,163 institutions
+│       ├── integrated_cost_data.xlsx     # 3,419 cost records  
+│       ├── cost_scenarios.xlsx           # 22,645 scenarios
+│       └── tuition_trends.xlsx           # 13,593 trend points
+└── dashboards/
+    ├── powerbi/                   # Power BI assets (foundation only)
+    │   ├── BUILD_DASHBOARD_NOW.md # Complete Power BI implementation guide
+    │   ├── themes/                # Custom Power BI themes
+    │   └── DAX_MEASURES.txt       # 60+ DAX measures library
+    └── tableau/                   # Future Tableau implementation
+        └── [TO BE CREATED]        # Tableau workbooks and guides
 ```
 
 ## Dataset Components
@@ -139,16 +168,44 @@ Raw Data → Processed Data → Analysis Ready
 
 ---
 
-## 🎯 **Next Steps**
-1. **✅ Data Pipeline Complete** - All datasets prepared and validated
-2. **🚀 Power BI Setup** - Follow setup guide to create dashboard
-3. **📊 Dashboard Deployment** - Publish to Power BI Service
-4. **📈 Advanced Features** - Add custom visuals and drill-throughs
+## 🎯 **Implementation Roadmap**
 
-## 📞 **Support**
-For issues or questions:
-- **Power BI Setup**: Check `dashboards/POWER_BI_SETUP.md`
-- **Data Issues**: Review `quality_assurance_checklist.md`
+### **Phase 1: COMPLETED ✅**
+- ✅ **Two-Stage Data Pipeline**: Raw → Processed → Analysis Ready
+- ✅ **Power BI Foundation**: DAX measures, themes, templates created
+- ✅ **Data Quality Validation**: 4 datasets prepared (27K+ total records)
+- ✅ **Git Repository**: Version control and documentation complete
+
+### **Phase 2: CURRENT FOCUS 🔄**
+- 🔄 **Tableau Development**: Create IPEDS cost analysis dashboard
+  - Import analysis-ready Excel files
+  - Build geographic and trend visualizations  
+  - Implement interactive cost comparison tools
+  - Optimize for exploratory data analysis
+
+### **Phase 3: FUTURE 📋**
+- 📋 **VA GI Bill Decision Aid**: Separate Power BI project
+  - Veteran-specific data integration
+  - Benefit calculation engines
+  - School selection decision trees
+  - BAH and Yellow Ribbon analysis
+
+## 📊 **Platform-Specific Resources**
+
+### **For Tableau Development:**
+- **Data Source**: `outputs/analysis_ready/*.xlsx` (4 Excel files)
+- **Documentation**: `docs/PIPELINE_ARCHITECTURE.md`
+- **Data Dictionary**: `outputs/analysis_ready/data_dictionary.json`
+
+### **For Power BI (Future VA Project):**
+- **Foundation**: `dashboards/powerbi/` (themes, DAX library, templates)
+- **Setup Guide**: `dashboards/BUILD_DASHBOARD_NOW.md`
+- **60+ DAX Measures**: `dashboards/DAX_MEASURES.txt`
+
+## 📞 **Support & Documentation**
+- **Pipeline Questions**: `docs/PIPELINE_ARCHITECTURE.md`
+- **Data Issues**: `outputs/analysis_ready/data_dictionary.json`
+- **Power BI Foundation**: `dashboards/BUILD_DASHBOARD_NOW.md`
 - **DAX Problems**: Reference `dashboards/DAX_MEASURES.txt`
 - **General Troubleshooting**: Examine log outputs
 
